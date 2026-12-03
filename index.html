@@ -37,36 +37,8 @@
       font-family: 'Lora', Georgia, serif;
       line-height: 1.56;
       padding: 20px 16px 48px;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* --- BARRE D'IMPRESSION / EXPORT PDF (MASQUÉE À L'IMPRESSION) --- */
-    .print-toolbar {
-      width: 210mm;
-      margin: 0 auto 16px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .btn-print {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      background-color: var(--rule-dark);
-      border: 1px solid var(--rule-dark);
-      padding: 8px 16px;
-      cursor: pointer;
-    }
-
-    .btn-print:hover {
-      background-color: var(--accent-navy);
-      border-color: var(--accent-navy);
     }
 
     .pages-container {
@@ -210,6 +182,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-family: 'Inter', sans-serif;
       font-size: 0.68rem;
       color: var(--ink-muted);
@@ -227,12 +200,14 @@
       color: var(--ink-main);
       letter-spacing: 0.12em;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     /* --- RUBRIQUE HEADERS --- */
     .rubrique-header {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 11px;
       margin-bottom: 11px;
       border-bottom: 1.5px solid var(--rule-dark);
@@ -530,27 +505,26 @@
       font-style: italic;
     }
 
-    /* --- PAGE 4 : INTERVIEWS & PORTRAITS (QR CODE CLIQUABLE) --- */
-    .interview-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 250px;
-      gap: 22px;
-      align-items: start;
+    /* --- PAGE 4 : INTERVIEWS & PORTRAITS (QR EN BAS DE PAGE) --- */
+    .interview-page-layout {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
       flex: 1;
     }
 
     .interview-article-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .interview-questions-box {
       background-color: var(--bg-card);
       border-top: 2px solid var(--rule-dark);
       border-bottom: 1px solid var(--rule-mid);
-      padding: 13px 15px;
-      margin-top: 4px;
+      padding: 12px 15px;
     }
 
     .interview-questions-box h4 {
@@ -560,20 +534,20 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--ink-main);
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .interview-q-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .interview-q-list li {
       font-family: 'Lora', Georgia, serif;
-      font-size: 0.83rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.48;
       color: var(--ink-main);
       padding-left: 11px;
       border-left: 2px solid var(--accent-navy);
@@ -588,15 +562,42 @@
       margin-right: 5px;
     }
 
-    .qr-card-column {
+    .qr-bottom-banner {
       background-color: #FFFFFF;
       border: 1.5px solid var(--rule-dark);
-      padding: 14px 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .qr-clickable-link {
+      display: block;
+      border: 1px solid var(--rule-mid);
+      padding: 6px;
+      background-color: #FFFFFF;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .qr-clickable-link:hover {
+      transform: scale(1.02);
+      border-color: var(--rule-dark);
+    }
+
+    .qr-clickable-link img {
+      display: block;
+      width: 132px;
+      height: 132px;
+    }
+
+    .qr-bottom-info {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
+      gap: 5px;
+      text-align: left;
     }
 
     .qr-card-label {
@@ -610,38 +611,34 @@
 
     .qr-card-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
       line-height: 1.25;
       color: var(--ink-main);
     }
 
-    .qr-clickable-link {
-      display: block;
-      border: 1px solid var(--rule-mid);
-      padding: 8px;
-      background-color: #FFFFFF;
-      text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .qr-clickable-link:hover {
-      transform: scale(1.02);
-      border-color: var(--rule-dark);
-    }
-
-    .qr-clickable-link img {
-      display: block;
-      width: 176px;
-      height: 176px;
+    .qr-card-desc {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      text-align: left;
+      margin-bottom: 2px;
     }
 
     .qr-url-caption {
       font-family: 'Inter', sans-serif;
-      font-size: 0.62rem;
-      color: var(--ink-muted);
+      font-size: 0.65rem;
+      color: var(--ink-light);
       word-break: break-all;
       line-height: 1.35;
+    }
+
+    .qr-bottom-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
 
     .qr-action-btn {
@@ -654,8 +651,9 @@
       letter-spacing: 0.08em;
       color: #FFFFFF;
       background-color: var(--rule-dark);
-      padding: 7px 12px;
+      padding: 8px 14px;
       border: 1px solid var(--rule-dark);
+      white-space: nowrap;
     }
 
     .qr-action-btn:hover {
@@ -971,6 +969,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-family: 'Inter', sans-serif;
       font-size: 0.67rem;
       color: var(--ink-muted);
@@ -980,6 +979,7 @@
       font-weight: 700;
       color: var(--ink-main);
       letter-spacing: 0.06em;
+      flex-shrink: 0;
     }
 
     /* --- IMPRESSION / EXPORT PDF A4 EXACT --- */
@@ -993,9 +993,6 @@
         background: none;
         padding: 0;
         margin: 0;
-      }
-      .print-toolbar {
-        display: none;
       }
       .pages-container {
         width: 210mm;
@@ -1014,21 +1011,106 @@
       }
     }
 
+    /* --- AFFICHAGE OPTIMISÉ TÉLÉPHONE / MOBILE --- */
     @media (max-width: 840px) {
       body {
-        padding: 12px 8px;
+        background-color: #CFD5DD;
+        padding: 10px 8px 28px;
+        line-height: 1.52;
       }
-      .print-toolbar,
+
       .pages-container {
         width: 100%;
+        gap: 18px;
       }
+
       .newspaper-page {
         width: 100%;
         height: auto;
-        min-height: 297mm;
+        min-height: auto;
         max-height: none;
-        padding: 20px 16px;
+        overflow: visible;
+        padding: 16px 14px 14px;
+        border-radius: 4px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
       }
+
+      .newspaper-title {
+        font-size: 1.85rem;
+        letter-spacing: 0.08em;
+      }
+
+      .dove-emblem {
+        width: 34px;
+        height: 34px;
+      }
+
+      .newspaper-subtitle {
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+      }
+
+      .dateline-bandeau {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px 10px;
+        font-size: 0.68rem;
+      }
+
+      .running-header {
+        font-size: 0.6rem;
+        letter-spacing: 0.05em;
+      }
+
+      .running-brand {
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+      }
+
+      h2.article-headline {
+        font-size: 1.24rem;
+        line-height: 1.22;
+      }
+
+      h3.sub-headline {
+        font-size: 1.02rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+        line-height: 1.58;
+        text-align: left;
+        hyphens: none;
+      }
+
+      .drop-cap::first-letter {
+        font-size: 2.3rem;
+        padding-right: 7px;
+      }
+
+      .article-figure img,
+      .sci-layout .article-figure img,
+      .culture-top-article .article-figure img,
+      .sport-left-col .article-figure img {
+        max-height: 220px;
+      }
+
+      .traditions-figure img {
+        height: 220px;
+      }
+
+      .sci-columns {
+        column-count: 1;
+        column-gap: 0;
+        column-rule: none;
+      }
+
+      .sci-columns p {
+        font-size: 0.9rem;
+        line-height: 1.58;
+      }
+
       .ensa-grid,
       .sci-layout,
       .culture-top-article,
@@ -1038,23 +1120,72 @@
       .games-top-grid,
       .games-bottom-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
+
+      .traditions-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .tradition-item.full-span {
+        grid-column: span 1;
+      }
+
       .ensa-secondary-stack {
         border-left: none;
         padding-left: 0;
         border-top: 1px solid var(--rule-light);
         padding-top: 12px;
       }
+
+      .qr-bottom-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 16px 14px;
+        gap: 12px;
+      }
+
+      .qr-clickable-link img {
+        width: 168px;
+        height: 168px;
+      }
+
+      .qr-bottom-info {
+        text-align: center;
+        align-items: center;
+      }
+
+      .qr-card-desc {
+        text-align: center;
+      }
+
+      .qr-bottom-actions {
+        align-items: center;
+        width: 100%;
+      }
+
+      .qr-action-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .cw-grid td {
+        width: 34px;
+        height: 34px;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 0.66rem;
+      }
     }
   </style>
 </head>
 <body>
-
-  <div class="print-toolbar">
-    <button type="button" class="btn-print" onclick="window.print()">
-      Imprimer / Enregistrer en PDF (A4)
-    </button>
-  </div>
 
   <div class="pages-container" id="top">
 
@@ -1082,7 +1213,7 @@
             <span class="dateline-left">Mercredi 2 Décembre 2026</span>
             <span class="dateline-center">Université Abdelmalek Essaâdi</span>
             <span class="dateline-authors">
-              Rédaction : <strong>Abdennour El Ouahid</strong>, <strong>Chams Eddine</strong>, <strong>Douae Fatah</strong>, <strong>Imane Elotmani</strong>, <strong>Imrani Mariam</strong>, <strong>Jakani Yahya El Rhlimi</strong>
+              Rédaction : <strong>Abdennour El Ouahid</strong>, <strong>Chams Eddine</strong>, <strong>Douae Fatah</strong>, <strong>Imane Elotmani</strong>, <strong>Imrani Mariam</strong>, <strong>Jakani Yahya El Rhlimi</strong>, <strong>Omar Elkaim Billah</strong>
             </span>
           </div>
         </header>
@@ -1294,7 +1425,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAGE 4 : INTERVIEWS & PORTRAITS (QR CODE CLIQUABLE)               -->
+    <!-- PAGE 4 : INTERVIEWS & PORTRAITS (QR CODE EN BAS DE PAGE)          -->
     <!-- =================================================================== -->
     <section class="newspaper-page" id="page-4" aria-labelledby="rubrique-interview">
       <div class="page-content">
@@ -1311,7 +1442,7 @@
           <span class="rubrique-line">Vie Associative & Engagement Étudiant</span>
         </div>
 
-        <div class="interview-grid">
+        <div class="interview-page-layout">
           <div class="interview-article-col">
             <div>
               <span class="kicker">Parole aux Étudiants • Entretien ADE</span>
@@ -1333,11 +1464,8 @@
             </div>
           </div>
 
-          <!-- QR CODE CLIQUABLE & SCANNABLE -->
-          <div class="qr-card-column">
-            <span class="qr-card-label">Accès Vidéo • QR Code</span>
-            <div class="qr-card-title">Interview ADE — ENSA Tétouan</div>
-
+          <!-- QR CODE EN BAS DE PAGE -->
+          <div class="qr-bottom-banner">
             <a
               class="qr-clickable-link"
               href="https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq"
@@ -1349,16 +1477,25 @@
                 alt="QR Code vers l'interview vidéo ADE ENSA Tétouan" />
             </a>
 
-            <a
-              class="qr-action-btn"
-              href="https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq"
-              target="_blank"
-              rel="noopener noreferrer">
-              Ouvrir la vidéo ↗
-            </a>
+            <div class="qr-bottom-info">
+              <span class="qr-card-label">Accès Vidéo • QR Code</span>
+              <div class="qr-card-title">Interview ADE — ENSA Tétouan</div>
+              <p class="qr-card-desc">
+                Scannez le QR code avec votre téléphone ou cliquez sur le bouton pour visionner l’entretien complet en vidéo.
+              </p>
+              <div class="qr-url-caption">
+                https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq
+              </div>
+            </div>
 
-            <div class="qr-url-caption">
-              https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq
+            <div class="qr-bottom-actions">
+              <a
+                class="qr-action-btn"
+                href="https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq"
+                target="_blank"
+                rel="noopener noreferrer">
+                Ouvrir la vidéo ↗
+              </a>
             </div>
           </div>
         </div>
