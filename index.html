@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>LA COLOMBE | Journal Universitaire ENSA Tétouan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,9 @@
       --rule-mid: #9CA3AF;
       --rule-light: #D1D5DB;
       --accent-navy: #1E3A5F;
+      --page-w: 210mm;
+      --page-h: 297mm;
+      --mobile-scale: 1;
     }
 
     * {
@@ -29,6 +32,7 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -42,19 +46,28 @@
     }
 
     .pages-container {
-      width: 210mm;
+      width: var(--page-w);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 28px;
     }
 
+    .page-scale-wrapper {
+      width: var(--page-w);
+      height: var(--page-h);
+      position: relative;
+      flex-shrink: 0;
+    }
+
     /* --- FORMAT A4 STRICT POUR TOUTES LES PAGES (210mm x 297mm) --- */
     .newspaper-page {
-      width: 210mm;
-      height: 297mm;
-      min-height: 297mm;
-      max-height: 297mm;
+      width: var(--page-w);
+      height: var(--page-h);
+      min-width: var(--page-w);
+      max-width: var(--page-w);
+      min-height: var(--page-h);
+      max-height: var(--page-h);
       overflow: hidden;
       background-color: var(--bg-paper);
       background-image: radial-gradient(rgba(24, 26, 31, 0.025) 1px, transparent 0);
@@ -69,7 +82,7 @@
       break-after: page;
     }
 
-    .newspaper-page:last-child {
+    .page-scale-wrapper:last-child .newspaper-page {
       page-break-after: auto;
       break-after: auto;
     }
@@ -578,13 +591,7 @@
       padding: 6px;
       background-color: #FFFFFF;
       text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease;
       flex-shrink: 0;
-    }
-
-    .qr-clickable-link:hover {
-      transform: scale(1.02);
-      border-color: var(--rule-dark);
     }
 
     .qr-clickable-link img {
@@ -654,11 +661,6 @@
       padding: 8px 14px;
       border: 1px solid var(--rule-dark);
       white-space: nowrap;
-    }
-
-    .qr-action-btn:hover {
-      background-color: var(--accent-navy);
-      border-color: var(--accent-navy);
     }
 
     /* --- PAGE 5 : ACTUALITÉ SPORTIVE --- */
@@ -842,17 +844,19 @@
       border-bottom: 2px solid var(--rule-dark);
     }
 
+    /* 16px empêche l'auto-zoom sur mobile lors du focus */
     .sudoku-input {
       width: 100%;
       height: 30px;
       border: none;
       text-align: center;
       font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
+      font-size: 16px;
       font-weight: 600;
       color: var(--accent-navy);
       background: transparent;
       outline: none;
+      touch-action: manipulation;
     }
 
     .game-note {
@@ -893,19 +897,21 @@
       pointer-events: none;
     }
 
+    /* 16px empêche l'auto-zoom sur mobile lors du focus */
     .cw-input {
       width: 100%;
       height: 100%;
       border: none;
       text-align: center;
       font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
+      font-size: 16px;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--ink-main);
       background: transparent;
       outline: none;
       padding-top: 3px;
+      touch-action: manipulation;
     }
 
     .cw-clues p {
@@ -999,11 +1005,14 @@
         gap: 0;
         margin: 0;
       }
-      .newspaper-page {
+      .page-scale-wrapper {
         width: 210mm;
         height: 297mm;
-        min-height: 297mm;
-        max-height: 297mm;
+      }
+      .newspaper-page {
+        transform: none !important;
+        width: 210mm;
+        height: 297mm;
         background-image: none;
         box-shadow: none;
         border: none;
@@ -1011,176 +1020,29 @@
       }
     }
 
-    /* --- AFFICHAGE OPTIMISÉ TÉLÉPHONE / MOBILE --- */
+    /* --- MODE TÉLÉPHONE : PAGES COMME PC, EMPILÉES COMME UN PDF --- */
     @media (max-width: 840px) {
       body {
-        background-color: #CFD5DD;
-        padding: 10px 8px 28px;
-        line-height: 1.52;
+        background-color: #CBD1D9;
+        padding: 12px 10px 32px;
       }
 
       .pages-container {
         width: 100%;
-        gap: 18px;
-      }
-
-      .newspaper-page {
-        width: 100%;
-        height: auto;
-        min-height: auto;
-        max-height: none;
-        overflow: visible;
-        padding: 16px 14px 14px;
-        border-radius: 4px;
-        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-      }
-
-      .newspaper-title {
-        font-size: 1.85rem;
-        letter-spacing: 0.08em;
-      }
-
-      .dove-emblem {
-        width: 34px;
-        height: 34px;
-      }
-
-      .newspaper-subtitle {
-        font-size: 0.62rem;
-        letter-spacing: 0.14em;
-      }
-
-      .dateline-bandeau {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        padding: 8px 10px;
-        font-size: 0.68rem;
-      }
-
-      .running-header {
-        font-size: 0.6rem;
-        letter-spacing: 0.05em;
-      }
-
-      .running-brand {
-        font-size: 0.76rem;
-        letter-spacing: 0.08em;
-      }
-
-      h2.article-headline {
-        font-size: 1.24rem;
-        line-height: 1.22;
-      }
-
-      h3.sub-headline {
-        font-size: 1.02rem;
-      }
-
-      p {
-        font-size: 0.9rem;
-        line-height: 1.58;
-        text-align: left;
-        hyphens: none;
-      }
-
-      .drop-cap::first-letter {
-        font-size: 2.3rem;
-        padding-right: 7px;
-      }
-
-      .article-figure img,
-      .sci-layout .article-figure img,
-      .culture-top-article .article-figure img,
-      .sport-left-col .article-figure img {
-        max-height: 220px;
-      }
-
-      .traditions-figure img {
-        height: 220px;
-      }
-
-      .sci-columns {
-        column-count: 1;
-        column-gap: 0;
-        column-rule: none;
-      }
-
-      .sci-columns p {
-        font-size: 0.9rem;
-        line-height: 1.58;
-      }
-
-      .ensa-grid,
-      .sci-layout,
-      .culture-top-article,
-      .traditions-layout,
-      .interview-grid,
-      .sport-grid,
-      .games-top-grid,
-      .games-bottom-grid {
-        grid-template-columns: 1fr;
+        align-items: center;
         gap: 14px;
       }
 
-      .traditions-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
+      .page-scale-wrapper {
+        width: calc(var(--page-w) * var(--mobile-scale));
+        height: calc(var(--page-h) * var(--mobile-scale));
+        overflow: hidden;
       }
 
-      .tradition-item.full-span {
-        grid-column: span 1;
-      }
-
-      .ensa-secondary-stack {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1px solid var(--rule-light);
-        padding-top: 12px;
-      }
-
-      .qr-bottom-banner {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-        padding: 16px 14px;
-        gap: 12px;
-      }
-
-      .qr-clickable-link img {
-        width: 168px;
-        height: 168px;
-      }
-
-      .qr-bottom-info {
-        text-align: center;
-        align-items: center;
-      }
-
-      .qr-card-desc {
-        text-align: center;
-      }
-
-      .qr-bottom-actions {
-        align-items: center;
-        width: 100%;
-      }
-
-      .qr-action-btn {
-        width: 100%;
-        text-align: center;
-      }
-
-      .cw-grid td {
-        width: 34px;
-        height: 34px;
-      }
-
-      .page-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        font-size: 0.66rem;
+      .newspaper-page {
+        transform: scale(var(--mobile-scale));
+        transform-origin: top left;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
       }
     }
   </style>
@@ -1192,580 +1054,615 @@
     <!-- =================================================================== -->
     <!-- PAGE 1 : UNE & ACTUALITÉS DE L'ENSA                                 -->
     <!-- =================================================================== -->
-    <section class="newspaper-page" id="page-1" aria-labelledby="rubrique-ensa">
-      <div class="page-content">
-        <header class="masthead">
-          <hr class="masthead-top-rule" />
-          <hr class="masthead-thin-rule" />
+    <div class="page-scale-wrapper">
+      <section class="newspaper-page" id="page-1" aria-labelledby="rubrique-ensa">
+        <div class="page-content">
+          <header class="masthead">
+            <hr class="masthead-top-rule" />
+            <hr class="masthead-thin-rule" />
 
-          <div class="masthead-brand">
-            <svg class="dove-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblème La Colombe">
-              <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/>
-              <path d="M48 25.5C50.5 26.5 52.5 28 54 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="44.5" cy="24.5" r="1" fill="#F6F7F9"/>
-            </svg>
-            <h1 class="newspaper-title">LA COLOMBE</h1>
+            <div class="masthead-brand">
+              <svg class="dove-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblème La Colombe">
+                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/>
+                <path d="M48 25.5C50.5 26.5 52.5 28 54 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="44.5" cy="24.5" r="1" fill="#F6F7F9"/>
+              </svg>
+              <h1 class="newspaper-title">LA COLOMBE</h1>
+            </div>
+            <div class="newspaper-subtitle">Édition Universitaire — ENSA de Tétouan</div>
+
+            <div class="dateline-bandeau">
+              <span class="dateline-left">Mercredi 2 Décembre 2026</span>
+              <span class="dateline-center">Université Abdelmalek Essaâdi</span>
+              <span class="dateline-authors">
+                Rédaction : <strong>Abdennour El Ouahid</strong>, <strong>Chams Eddine</strong>, <strong>Douae Fatah</strong>, <strong>Imane Elotmani</strong>, <strong>Imrani Mariam</strong>, <strong>Jakani Yahya El Rhlimi</strong>, <strong>Omar Elkaim Billah</strong>
+              </span>
+            </div>
+          </header>
+
+          <div class="rubrique-header">
+            <span class="rubrique-tag" id="rubrique-ensa">Actualités de l'ENSA</span>
+            <span class="rubrique-line">Vie des campus & Réseau des écoles d'ingénieurs</span>
           </div>
-          <div class="newspaper-subtitle">Édition Universitaire — ENSA de Tétouan</div>
 
-          <div class="dateline-bandeau">
-            <span class="dateline-left">Mercredi 2 Décembre 2026</span>
-            <span class="dateline-center">Université Abdelmalek Essaâdi</span>
-            <span class="dateline-authors">
-              Rédaction : <strong>Abdennour El Ouahid</strong>, <strong>Chams Eddine</strong>, <strong>Douae Fatah</strong>, <strong>Imane Elotmani</strong>, <strong>Imrani Mariam</strong>, <strong>Jakani Yahya El Rhlimi</strong>, <strong>Omar Elkaim Billah</strong>
-            </span>
-          </div>
-        </header>
-
-        <div class="rubrique-header">
-          <span class="rubrique-tag" id="rubrique-ensa">Actualités de l'ENSA</span>
-          <span class="rubrique-line">Vie des campus & Réseau des écoles d'ingénieurs</span>
-        </div>
-
-        <div class="ensa-grid">
-          <article>
-            <figure class="article-figure">
-              <img referrerpolicy="no-referrer" src="https://i.postimg.cc/NFDBvSPQ/IMG-12be8518-7b9b-4541-af68-36bef41b7875.webp" alt="Forum des Entreprises et plateforme Orient2Work à l'ENSA de Tétouan" />
-              <figcaption>Rencontres professionnelles et lancement d'Orient2Work au cœur du campus de l'ENSA de Tétouan.</figcaption>
-            </figure>
-            <span class="kicker">À la Une • Insertion & Carrières</span>
-            <h2 class="article-headline">Forum des Entreprises à l’ENSA Tétouan : lancement de la plateforme Orient2Work</h2>
-            <p class="drop-cap">
-              L’ENSA de Tétouan a accueilli l’édition annuelle de son Forum des Entreprises, un rendez-vous incontournable réunissant recruteurs, décideurs industriels et futurs ingénieurs autour des enjeux d’insertion professionnelle et d’innovation. Tout au long de la journée, les échanges entre étudiants et représentants du tissu économique ont permis de mieux cerner les attentes des entreprises en matière de compétences techniques.
-            </p>
-            <p>
-              Temps fort de cette édition, le lancement officiel de la plateforme digitale <strong>Orient2Work</strong> offre aux étudiants un espace structuré pour valoriser leurs compétences, décrocher des stages PFE et dialoguer directement avec les partenaires économiques de la région Tanger-Tétouan-Al Hoceïma.
-            </p>
-          </article>
-
-          <div class="ensa-secondary-stack">
-            <article class="mini-article">
-              <span class="kicker">Réseau ENSA • Kénitra</span>
-              <h3 class="sub-headline">Let’s Challenge 11.0 : l’entrepreneuriat étudiant en effervescence à l’ENSA Kénitra</h3>
+          <div class="ensa-grid">
+            <article>
+              <figure class="article-figure">
+                <img referrerpolicy="no-referrer" src="https://i.postimg.cc/NFDBvSPQ/IMG-12be8518-7b9b-4541-af68-36bef41b7875.webp" alt="Forum des Entreprises et plateforme Orient2Work à l'ENSA de Tétouan" />
+                <figcaption>Rencontres professionnelles et lancement d'Orient2Work au cœur du campus de l'ENSA de Tétouan.</figcaption>
+              </figure>
+              <span class="kicker">À la Une • Insertion & Carrières</span>
+              <h2 class="article-headline">Forum des Entreprises à l’ENSA Tétouan : lancement de la plateforme Orient2Work</h2>
+              <p class="drop-cap">
+                L’ENSA de Tétouan a accueilli l’édition annuelle de son Forum des Entreprises, un rendez-vous incontournable réunissant recruteurs, décideurs industriels et futurs ingénieurs autour des enjeux d’insertion professionnelle et d’innovation. Tout au long de la journée, les échanges entre étudiants et représentants du tissu économique ont permis de mieux cerner les attentes des entreprises en matière de compétences techniques.
+              </p>
               <p>
-                Organisée à l’ENSA de Kénitra, la 11<sup>e</sup> édition de la compétition <em>Let’s Challenge</em> a rassemblé des équipes d’élèves-ingénieurs venues défendre des projets technologiques à fort impact. Entre prototypage rapide, pitchs devant un jury d’experts et mentorat intensif, l’événement a confirmé la vitalité créative du réseau ENSA.
+                Temps fort de cette édition, le lancement officiel de la plateforme digitale <strong>Orient2Work</strong> offre aux étudiants un espace structuré pour valoriser leurs compétences, décrocher des stages PFE et dialoguer directement avec les partenaires économiques de la région Tanger-Tétouan-Al Hoceïma.
               </p>
             </article>
 
-            <article class="mini-article">
-              <span class="kicker">International • Marrakech</span>
-              <h3 class="sub-headline">Coopération académique : le programme UNILIM–Maroc renforce les passerelles</h3>
-              <p>
-                À l’ENSA de Marrakech, les rencontres du programme de coopération <strong>UNILIM–Maroc</strong> ont permis de consolider les échanges scientifiques, la mobilité étudiante et les projets de recherche conjoints en ingénierie avancée entre établissements marocains et français.
-              </p>
-            </article>
+            <div class="ensa-secondary-stack">
+              <article class="mini-article">
+                <span class="kicker">Réseau ENSA • Kénitra</span>
+                <h3 class="sub-headline">Let’s Challenge 11.0 : l’entrepreneuriat étudiant en effervescence à l’ENSA Kénitra</h3>
+                <p>
+                  Organisée à l’ENSA de Kénitra, la 11<sup>e</sup> édition de la compétition <em>Let’s Challenge</em> a rassemblé des équipes d’élèves-ingénieurs venues défendre des projets technologiques à fort impact. Entre prototypage rapide, pitchs devant un jury d’experts et mentorat intensif, l’événement a confirmé la vitalité créative du réseau ENSA.
+                </p>
+              </article>
 
-            <div class="campus-brief-box">
-              <h4>En bref • Dynamique du Réseau</h4>
-              <p>
-                Entre forums métiers, compétitions d’innovation et partenariats universitaires internationaux, les écoles du réseau ENSA accompagnent les élèves-ingénieurs vers l’excellence académique et professionnelle.
-              </p>
+              <article class="mini-article">
+                <span class="kicker">International • Marrakech</span>
+                <h3 class="sub-headline">Coopération académique : le programme UNILIM–Maroc renforce les passerelles</h3>
+                <p>
+                  À l’ENSA de Marrakech, les rencontres du programme de coopération <strong>UNILIM–Maroc</strong> ont permis de consolider les échanges scientifiques, la mobilité étudiante et les projets de recherche conjoints en ingénierie avancée entre établissements marocains et français.
+                </p>
+              </article>
+
+              <div class="campus-brief-box">
+                <h4>En bref • Dynamique du Réseau</h4>
+                <p>
+                  Entre forums métiers, compétitions d’innovation et partenariats universitaires internationaux, les écoles du réseau ENSA accompagnent les élèves-ingénieurs vers l’excellence académique et professionnelle.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <footer class="page-footer">
-        <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
-        <span class="page-number">Page 1 / 6</span>
-      </footer>
-    </section>
+        <footer class="page-footer">
+          <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
+          <span class="page-number">Page 1 / 6</span>
+        </footer>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
     <!-- PAGE 2 : SCIENCES & TECHNOLOGIES                                    -->
     <!-- =================================================================== -->
-    <section class="newspaper-page" id="page-2" aria-labelledby="rubrique-sciences">
-      <div class="page-content">
-        <div class="running-header">
-          <a href="#top" class="running-brand">
-            <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
-            LA COLOMBE
-          </a>
-          <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
-        </div>
+    <div class="page-scale-wrapper">
+      <section class="newspaper-page" id="page-2" aria-labelledby="rubrique-sciences">
+        <div class="page-content">
+          <div class="running-header">
+            <a href="#top" class="running-brand">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
+              LA COLOMBE
+            </a>
+            <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
+          </div>
 
-        <div class="rubrique-header">
-          <span class="rubrique-tag" id="rubrique-sciences">Sciences & Technologies</span>
-          <span class="rubrique-line">Intelligence Artificielle, Robotique & Transition Énergétique</span>
-        </div>
+          <div class="rubrique-header">
+            <span class="rubrique-tag" id="rubrique-sciences">Sciences & Technologies</span>
+            <span class="rubrique-line">Intelligence Artificielle, Robotique & Transition Énergétique</span>
+          </div>
 
-        <div class="sci-layout">
-          <div>
-            <figure class="article-figure">
-              <img referrerpolicy="no-referrer" src="https://i.postimg.cc/LX4x0Wfg/4e41adeb44021523f902bdd45d17ec41.jpg" alt="Innovation technologique, intelligence artificielle et robotique" />
-              <figcaption>De la gouvernance de l'IA aux nouvelles architectures énergétiques, les mutations technologiques s'accélèrent.</figcaption>
-            </figure>
-            <span class="kicker">Dossier Ingénierie</span>
-            <h2 class="article-headline">IA souveraine, robotique humanoïde et stockage LFP : les défis de l’ingénierie contemporaine</h2>
-            <div class="tech-keynotes">
-              <div><strong>• Gouvernance :</strong> Encadrement européen via l'<em>AI Act</em> et stratégie nationale <em>« AI Made in Morocco »</em>.</div>
-              <div><strong>• Robotique :</strong> Progrès en perception embarquée, contrôle moteur et compétitions internationales <em>WRO</em>.</div>
-              <div><strong>• Énergie :</strong> Performance thermique et durabilité des batteries <em>Lithium-Fer-Phosphate (LFP)</em>.</div>
+          <div class="sci-layout">
+            <div>
+              <figure class="article-figure">
+                <img referrerpolicy="no-referrer" src="https://i.postimg.cc/LX4x0Wfg/4e41adeb44021523f902bdd45d17ec41.jpg" alt="Innovation technologique, intelligence artificielle et robotique" />
+                <figcaption>De la gouvernance de l'IA aux nouvelles architectures énergétiques, les mutations technologiques s'accélèrent.</figcaption>
+              </figure>
+              <span class="kicker">Dossier Ingénierie</span>
+              <h2 class="article-headline">IA souveraine, robotique humanoïde et stockage LFP : les défis de l’ingénierie contemporaine</h2>
+              <div class="tech-keynotes">
+                <div><strong>• Gouvernance :</strong> Encadrement européen via l'<em>AI Act</em> et stratégie nationale <em>« AI Made in Morocco »</em>.</div>
+                <div><strong>• Robotique :</strong> Progrès en perception embarquée, contrôle moteur et compétitions internationales <em>WRO</em>.</div>
+                <div><strong>• Énergie :</strong> Performance thermique et durabilité des batteries <em>Lithium-Fer-Phosphate (LFP)</em>.</div>
+              </div>
+            </div>
+
+            <div class="sci-columns">
+              <p class="drop-cap">
+                Alors que l’entrée en vigueur progressive de l’<strong>AI Act</strong> européen redéfinit les standards mondiaux de transparence et de sécurité algorithmique, le Maroc accélère sa propre feuille de route avec la dynamique <em>« AI Made in Morocco »</em>, misant sur la formation de talents et le développement de solutions adaptées aux secteurs stratégiques nationaux. Cette double évolution rappelle aux futurs ingénieurs que la performance d’un modèle d’intelligence artificielle est désormais indissociable de sa fiabilité, de sa conformité et de sa maîtrise souveraine.
+              </p>
+              <p>
+                Dans le domaine de la robotique humanoïde et autonome, les progrès en perception embarquée et en contrôle moteur ouvrent de nouvelles perspectives industrielles. La capacité des systèmes robotisés à analyser leur environnement en temps réel et à exécuter des gestes précis transforme progressivement les chaînes de production et la logistique. Cette dynamique trouve un écho direct auprès de la jeunesse scientifique à travers des compétitions internationales telles que la <strong>WRO Open APAC 2026</strong>, où l’ingéniosité mécanique rencontre l’intelligence logicielle.
+              </p>
+              <p>
+                Parallèlement, l’essor des énergies renouvelables impose des solutions de stockage fiables et durables capables d’absorber l’intermittence de la production solaire et éolienne. Les batteries <strong>LFP (Lithium-Fer-Phosphate)</strong> s’imposent désormais comme une référence incontournable grâce à leur sécurité thermique, leur longévité accrue et l’absence de cobalt, accompagnant ainsi la transition énergétique des réseaux modernes et de la mobilité électrique.
+              </p>
             </div>
           </div>
-
-          <div class="sci-columns">
-            <p class="drop-cap">
-              Alors que l’entrée en vigueur progressive de l’<strong>AI Act</strong> européen redéfinit les standards mondiaux de transparence et de sécurité algorithmique, le Maroc accélère sa propre feuille de route avec la dynamique <em>« AI Made in Morocco »</em>, misant sur la formation de talents et le développement de solutions adaptées aux secteurs stratégiques nationaux. Cette double évolution rappelle aux futurs ingénieurs que la performance d’un modèle d’intelligence artificielle est désormais indissociable de sa fiabilité, de sa conformité et de sa maîtrise souveraine.
-            </p>
-            <p>
-              Dans le domaine de la robotique humanoïde et autonome, les progrès en perception embarquée et en contrôle moteur ouvrent de nouvelles perspectives industrielles. La capacité des systèmes robotisés à analyser leur environnement en temps réel et à exécuter des gestes précis transforme progressivement les chaînes de production et la logistique. Cette dynamique trouve un écho direct auprès de la jeunesse scientifique à travers des compétitions internationales telles que la <strong>WRO Open APAC 2026</strong>, où l’ingéniosité mécanique rencontre l’intelligence logicielle.
-            </p>
-            <p>
-              Parallèlement, l’essor des énergies renouvelables impose des solutions de stockage fiables et durables capables d’absorber l’intermittence de la production solaire et éolienne. Les batteries <strong>LFP (Lithium-Fer-Phosphate)</strong> s’imposent désormais comme une référence incontournable grâce à leur sécurité thermique, leur longévité accrue et l’absence de cobalt, accompagnant ainsi la transition énergétique des réseaux modernes et de la mobilité électrique.
-            </p>
-          </div>
         </div>
-      </div>
 
-      <footer class="page-footer">
-        <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
-        <span class="page-number">Page 2 / 6</span>
-      </footer>
-    </section>
+        <footer class="page-footer">
+          <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
+          <span class="page-number">Page 2 / 6</span>
+        </footer>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
     <!-- PAGE 3 : CULTURE & SOCIÉTÉ                                          -->
     <!-- =================================================================== -->
-    <section class="newspaper-page" id="page-3" aria-labelledby="rubrique-culture">
-      <div class="page-content">
-        <div class="running-header">
-          <a href="#top" class="running-brand">
-            <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
-            LA COLOMBE
-          </a>
-          <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
-        </div>
+    <div class="page-scale-wrapper">
+      <section class="newspaper-page" id="page-3" aria-labelledby="rubrique-culture">
+        <div class="page-content">
+          <div class="running-header">
+            <a href="#top" class="running-brand">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
+              LA COLOMBE
+            </a>
+            <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
+          </div>
 
-        <div class="rubrique-header">
-          <span class="rubrique-tag" id="rubrique-culture">Culture & Société</span>
-          <span class="rubrique-line">Réflexion Contemporaine & Découvertes Culturelles</span>
-        </div>
+          <div class="rubrique-header">
+            <span class="rubrique-tag" id="rubrique-culture">Culture & Société</span>
+            <span class="rubrique-line">Réflexion Contemporaine & Découvertes Culturelles</span>
+          </div>
 
-        <!-- ARTICLE 1 : L'ENNUI -->
-        <article class="culture-top-article">
-          <figure class="article-figure">
-            <img referrerpolicy="no-referrer" src="https://i.postimg.cc/fLg17sFR/81f882d8c8fd9ee10b86371b4fb57886.jpg" alt="Illustration réflexion sur l'hyperconnexion et l'ennui" />
-            <figcaption>Retrouver des espaces de silence mental face au flux continu des écrans.</figcaption>
-          </figure>
+          <!-- ARTICLE 1 : L'ENNUI -->
+          <article class="culture-top-article">
+            <figure class="article-figure">
+              <img referrerpolicy="no-referrer" src="https://i.postimg.cc/fLg17sFR/81f882d8c8fd9ee10b86371b4fb57886.jpg" alt="Illustration réflexion sur l'hyperconnexion et l'ennui" />
+              <figcaption>Retrouver des espaces de silence mental face au flux continu des écrans.</figcaption>
+            </figure>
+            <div>
+              <span class="kicker">Chronique • Société & Attention</span>
+              <h2 class="article-headline">Et si notre génération avait oublié de s’ennuyer ?</h2>
+              <p class="drop-cap">
+                À l’ère des notifications instantanées et du défilement infini, le moindre instant de battement entre deux cours ou dans les transports est immédiatement comblé par un écran. L’ennui, autrefois compagnon ordinaire des après-midis calmes et des attentes silencieuses, est devenu un réflexe que l’on cherche à fuir à tout prix dès que l’attention se relâche.
+              </p>
+              <p>
+                Pourtant, les neurosciences et la psychologie cognitive rappellent que ces moments d’inaction apparente activent le réseau du mode par défaut du cerveau — terreau indispensable de l’imagination, de la prise de recul et de la créativité authentique. Réapprendre à s’ennuyer, loin de toute sollicitation numérique permanente, c’est finalement se redonner le droit de penser librement et de laisser mûrir ses propres idées.
+              </p>
+            </div>
+          </article>
+
+          <!-- ARTICLE 2 : TRADITIONS DU MONDE -->
           <div>
-            <span class="kicker">Chronique • Société & Attention</span>
-            <h2 class="article-headline">Et si notre génération avait oublié de s’ennuyer ?</h2>
-            <p class="drop-cap">
-              À l’ère des notifications instantanées et du défilement infini, le moindre instant de battement entre deux cours ou dans les transports est immédiatement comblé par un écran. L’ennui, autrefois compagnon ordinaire des après-midis calmes et des attentes silencieuses, est devenu un réflexe que l’on cherche à fuir à tout prix dès que l’attention se relâche.
-            </p>
-            <p>
-              Pourtant, les neurosciences et la psychologie cognitive rappellent que ces moments d’inaction apparente activent le réseau du mode par défaut du cerveau — terreau indispensable de l’imagination, de la prise de recul et de la créativité authentique. Réapprendre à s’ennuyer, loin de toute sollicitation numérique permanente, c’est finalement se redonner le droit de penser librement et de laisser mûrir ses propres idées.
-            </p>
-          </div>
-        </article>
-
-        <!-- ARTICLE 2 : TRADITIONS DU MONDE -->
-        <div>
-          <div class="traditions-section-header">
-            <span class="kicker">Tour du Monde • Fêtes & Coutumes Insolites</span>
-            <h3>Cinq célébrations étonnantes aux quatre coins du globe</h3>
-          </div>
-
-          <div class="traditions-layout">
-            <div class="traditions-grid">
-              <div class="tradition-item">
-                <div class="tradition-title">🇯🇵 JAPON — Des bébés qui pleurent pour gagner !</div>
-                <p>
-                  Au Japon, le festival Naki Sumo organise une compétition étonnante : des lutteurs de sumo tentent de faire pleurer des bébés ! Selon une ancienne croyance, leurs cris éloigneraient les mauvais esprits. Au pays du Soleil-Levant, même les larmes ont leur concours !
-                </p>
-              </div>
-
-              <div class="tradition-item">
-                <div class="tradition-title">🇪🇸 ESPAGNE — La guerre des tomates !</div>
-                <p>
-                  À Buñol, des milliers de personnes participent chaque année à La Tomatina, une gigantesque bataille de tomates. En quelques heures, les rues deviennent rouges et les vêtements… irrécupérables !
-                </p>
-              </div>
-
-              <div class="tradition-item">
-                <div class="tradition-title">🇹🇭 THAÏLANDE — Un buffet pour les singes !</div>
-                <p>
-                  À Lopburi, un festival est organisé spécialement pour les singes : fruits, légumes et tables bien garnies ! Ces petits gourmands deviennent les véritables stars de la ville.
-                </p>
-              </div>
-
-              <div class="tradition-item">
-                <div class="tradition-title">🇫🇮 FINLANDE — L'amour à bout de bras !</div>
-                <p>
-                  En Finlande, un championnat consiste à courir sur un parcours d'obstacles en portant son partenaire. Le grand prix ? Son poids en bière ! Une drôle de façon de tester la solidité d'un couple.
-                </p>
-              </div>
-
-              <div class="tradition-item full-span">
-                <div class="tradition-title">🇲🇽 MEXIQUE — La mort en couleurs !</div>
-                <p>
-                  Au Mexique, le Día de los Muertos célèbre les défunts avec des fleurs, des bougies, de la musique et des autels colorés. Ici, le souvenir des disparus se fête plutôt qu'il ne se pleure.
-                </p>
-              </div>
+            <div class="traditions-section-header">
+              <span class="kicker">Tour du Monde • Fêtes & Coutumes Insolites</span>
+              <h3>Cinq célébrations étonnantes aux quatre coins du globe</h3>
             </div>
 
-            <figure class="traditions-figure">
-              <img
-                referrerpolicy="no-referrer"
-                src="https://i.postimg.cc/9MKR64KC/image.png"
-                onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://postimg.cc/9MKR64KC';}"
-                alt="Traditions et festivals insolites dans le monde" />
-              <figcaption>Couleurs, rituels et traditions populaires à travers les continents.</figcaption>
-            </figure>
+            <div class="traditions-layout">
+              <div class="traditions-grid">
+                <div class="tradition-item">
+                  <div class="tradition-title">🇯🇵 JAPON — Des bébés qui pleurent pour gagner !</div>
+                  <p>
+                    Au Japon, le festival Naki Sumo organise une compétition étonnante : des lutteurs de sumo tentent de faire pleurer des bébés ! Selon une ancienne croyance, leurs cris éloigneraient les mauvais esprits. Au pays du Soleil-Levant, même les larmes ont leur concours !
+                  </p>
+                </div>
+
+                <div class="tradition-item">
+                  <div class="tradition-title">🇪🇸 ESPAGNE — La guerre des tomates !</div>
+                  <p>
+                    À Buñol, des milliers de personnes participent chaque année à La Tomatina, une gigantesque bataille de tomates. En quelques heures, les rues deviennent rouges et les vêtements… irrécupérables !
+                  </p>
+                </div>
+
+                <div class="tradition-item">
+                  <div class="tradition-title">🇹🇭 THAÏLANDE — Un buffet pour les singes !</div>
+                  <p>
+                    À Lopburi, un festival est organisé spécialement pour les singes : fruits, légumes et tables bien garnies ! Ces petits gourmands deviennent les véritables stars de la ville.
+                  </p>
+                </div>
+
+                <div class="tradition-item">
+                  <div class="tradition-title">🇫🇮 FINLANDE — L'amour à bout de bras !</div>
+                  <p>
+                    En Finlande, un championnat consiste à courir sur un parcours d'obstacles en portant son partenaire. Le grand prix ? Son poids en bière ! Une drôle de façon de tester la solidité d'un couple.
+                  </p>
+                </div>
+
+                <div class="tradition-item full-span">
+                  <div class="tradition-title">🇲🇽 MEXIQUE — La mort en couleurs !</div>
+                  <p>
+                    Au Mexique, le Día de los Muertos célèbre les défunts avec des fleurs, des bougies, de la musique et des autels colorés. Ici, le souvenir des disparus se fête plutôt qu'il ne se pleure.
+                  </p>
+                </div>
+              </div>
+
+              <figure class="traditions-figure">
+                <img
+                  referrerpolicy="no-referrer"
+                  src="https://i.postimg.cc/9MKR64KC/image.png"
+                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='https://postimg.cc/9MKR64KC';}"
+                  alt="Traditions et festivals insolites dans le monde" />
+                <figcaption>Couleurs, rituels et traditions populaires à travers les continents.</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
-      </div>
 
-      <footer class="page-footer">
-        <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
-        <span class="page-number">Page 3 / 6</span>
-      </footer>
-    </section>
+        <footer class="page-footer">
+          <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
+          <span class="page-number">Page 3 / 6</span>
+        </footer>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
     <!-- PAGE 4 : INTERVIEWS & PORTRAITS (QR CODE EN BAS DE PAGE)          -->
     <!-- =================================================================== -->
-    <section class="newspaper-page" id="page-4" aria-labelledby="rubrique-interview">
-      <div class="page-content">
-        <div class="running-header">
-          <a href="#top" class="running-brand">
-            <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
-            LA COLOMBE
-          </a>
-          <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
-        </div>
-
-        <div class="rubrique-header">
-          <span class="rubrique-tag" id="rubrique-interview">Interviews & Portraits</span>
-          <span class="rubrique-line">Vie Associative & Engagement Étudiant</span>
-        </div>
-
-        <div class="interview-page-layout">
-          <div class="interview-article-col">
-            <div>
-              <span class="kicker">Parole aux Étudiants • Entretien ADE</span>
-              <h2 class="article-headline">Dans les coulisses de l’engagement étudiant avec l’ADE ENSA Tétouan</h2>
-              <p class="drop-cap">
-                À l’occasion de ce numéro, <em>La Colombe</em> donne la parole à un membre actif de l’<strong>Association des Étudiants (ADE)</strong> de l’ENSA de Tétouan autour de la vie parascolaire, de l’intégration des promotions, des questions liées aux études et de la communication avec l’administration.
-              </p>
-            </div>
-
-            <div class="interview-questions-box">
-              <h4>Questions de l’interview</h4>
-              <ul class="interview-q-list">
-                <li><span class="q-num">Q1.</span> Quelles sont les principales activités organisées par l'ADE durant l'année universitaire ?</li>
-                <li><span class="q-num">Q2.</span> Est-ce que les étudiants de 2AP-1 peuvent participer à l'organisation des événements ?</li>
-                <li><span class="q-num">Q3.</span> Comment l'ADE aide-t-elle les nouveaux étudiants à s'intégrer à l'école ?</li>
-                <li><span class="q-num">Q4.</span> Est-ce que l'ADE intervient lorsqu'il y a des problèmes concernant les cours ou les examens ?</li>
-                <li><span class="q-num">Q5.</span> Comment les étudiants peuvent-ils faire remonter leurs réclamations à l'administration ?</li>
-              </ul>
-            </div>
+    <div class="page-scale-wrapper">
+      <section class="newspaper-page" id="page-4" aria-labelledby="rubrique-interview">
+        <div class="page-content">
+          <div class="running-header">
+            <a href="#top" class="running-brand">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
+              LA COLOMBE
+            </a>
+            <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
           </div>
 
-          <!-- QR CODE EN BAS DE PAGE -->
-          <div class="qr-bottom-banner">
-            <a
-              class="qr-clickable-link"
-              href="https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Cliquer pour ouvrir la vidéo">
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=https%3A%2F%2Fscreenapp.io%2Fapp%2Fshare%2FAtMojE0A2d5S_Vro1stmI5Fq"
-                alt="QR Code vers l'interview vidéo ADE ENSA Tétouan" />
-            </a>
+          <div class="rubrique-header">
+            <span class="rubrique-tag" id="rubrique-interview">Interviews & Portraits</span>
+            <span class="rubrique-line">Vie Associative & Engagement Étudiant</span>
+          </div>
 
-            <div class="qr-bottom-info">
-              <span class="qr-card-label">Accès Vidéo • QR Code</span>
-              <div class="qr-card-title">Interview ADE — ENSA Tétouan</div>
-              <p class="qr-card-desc">
-                Scannez le QR code avec votre téléphone ou cliquez sur le bouton pour visionner l’entretien complet en vidéo.
-              </p>
-              <div class="qr-url-caption">
-                https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq
+          <div class="interview-page-layout">
+            <div class="interview-article-col">
+              <div>
+                <span class="kicker">Parole aux Étudiants • Entretien ADE</span>
+                <h2 class="article-headline">Dans les coulisses de l’engagement étudiant avec l’ADE ENSA Tétouan</h2>
+                <p class="drop-cap">
+                  À l’occasion de ce numéro, <em>La Colombe</em> donne la parole à un membre actif de l’<strong>Association des Étudiants (ADE)</strong> de l’ENSA de Tétouan autour de la vie parascolaire, de l’intégration des promotions, des questions liées aux études et de la communication avec l’administration.
+                </p>
+              </div>
+
+              <div class="interview-questions-box">
+                <h4>Questions de l’interview</h4>
+                <ul class="interview-q-list">
+                  <li><span class="q-num">Q1.</span> Quelles sont les principales activités organisées par l'ADE durant l'année universitaire ?</li>
+                  <li><span class="q-num">Q2.</span> Est-ce que les étudiants de 2AP-1 peuvent participer à l'organisation des événements ?</li>
+                  <li><span class="q-num">Q3.</span> Comment l'ADE aide-t-elle les nouveaux étudiants à s'intégrer à l'école ?</li>
+                  <li><span class="q-num">Q4.</span> Est-ce que l'ADE intervient lorsqu'il y a des problèmes concernant les cours ou les examens ?</li>
+                  <li><span class="q-num">Q5.</span> Comment les étudiants peuvent-ils faire remonter leurs réclamations à l'administration ?</li>
+                </ul>
               </div>
             </div>
 
-            <div class="qr-bottom-actions">
+            <!-- QR CODE EN BAS DE PAGE -->
+            <div class="qr-bottom-banner">
               <a
-                class="qr-action-btn"
+                class="qr-clickable-link"
                 href="https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq"
                 target="_blank"
-                rel="noopener noreferrer">
-                Ouvrir la vidéo ↗
+                rel="noopener noreferrer"
+                title="Cliquer pour ouvrir la vidéo">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=https%3A%2F%2Fscreenapp.io%2Fapp%2Fshare%2FAtMojE0A2d5S_Vro1stmI5Fq"
+                  alt="QR Code vers l'interview vidéo ADE ENSA Tétouan" />
               </a>
+
+              <div class="qr-bottom-info">
+                <span class="qr-card-label">Accès Vidéo • QR Code</span>
+                <div class="qr-card-title">Interview ADE — ENSA Tétouan</div>
+                <p class="qr-card-desc">
+                  Scannez le QR code avec votre téléphone ou cliquez sur le bouton pour visionner l’entretien complet en vidéo.
+                </p>
+                <div class="qr-url-caption">
+                  https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq
+                </div>
+              </div>
+
+              <div class="qr-bottom-actions">
+                <a
+                  class="qr-action-btn"
+                  href="https://screenapp.io/app/share/AtMojE0A2d5S_Vro1stmI5Fq"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Ouvrir la vidéo ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <footer class="page-footer">
-        <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
-        <span class="page-number">Page 4 / 6</span>
-      </footer>
-    </section>
+        <footer class="page-footer">
+          <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
+          <span class="page-number">Page 4 / 6</span>
+        </footer>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
     <!-- PAGE 5 : ACTUALITÉ SPORTIVE                                         -->
     <!-- =================================================================== -->
-    <section class="newspaper-page" id="page-5" aria-labelledby="rubrique-sport">
-      <div class="page-content">
-        <div class="running-header">
-          <a href="#top" class="running-brand">
-            <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
-            LA COLOMBE
-          </a>
-          <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
-        </div>
+    <div class="page-scale-wrapper">
+      <section class="newspaper-page" id="page-5" aria-labelledby="rubrique-sport">
+        <div class="page-content">
+          <div class="running-header">
+            <a href="#top" class="running-brand">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
+              LA COLOMBE
+            </a>
+            <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
+          </div>
 
-        <div class="rubrique-header">
-          <span class="rubrique-tag" id="rubrique-sport">Actualité Sportive</span>
-          <span class="rubrique-line">Compétitions, E-Sport & Cohésion</span>
-        </div>
+          <div class="rubrique-header">
+            <span class="rubrique-tag" id="rubrique-sport">Actualité Sportive</span>
+            <span class="rubrique-line">Compétitions, E-Sport & Cohésion</span>
+          </div>
 
-        <div class="sport-grid">
-          <div class="sport-left-col">
-            <figure class="article-figure">
-              <img referrerpolicy="no-referrer" src="https://i.postimg.cc/kX5BXvF9/Screenshot-20261203-165145-Instagram.jpg" alt="Tournoi FC 27 sur PS5 organisé par ENSATE Sport à l'ENSA de Tétouan" />
-              <figcaption>Affiche officielle du Tournoi FC 27 sur PS5 (1v1) organisé par ENSATE Sport.</figcaption>
-            </figure>
+          <div class="sport-grid">
+            <div class="sport-left-col">
+              <figure class="article-figure">
+                <img referrerpolicy="no-referrer" src="https://i.postimg.cc/kX5BXvF9/Screenshot-20261203-165145-Instagram.jpg" alt="Tournoi FC 27 sur PS5 organisé par ENSATE Sport à l'ENSA de Tétouan" />
+                <figcaption>Affiche officielle du Tournoi FC 27 sur PS5 (1v1) organisé par ENSATE Sport.</figcaption>
+              </figure>
 
-            <div class="sport-disciplines-box">
-              <h4>Disciplines & Rendez-vous</h4>
-              <div class="sport-tag-list">
-                <span class="sport-tag">Football</span>
-                <span class="sport-tag">Basketball</span>
-                <span class="sport-tag">Volleyball</span>
-                <span class="sport-tag">Mini-foot ADE</span>
-                <span class="sport-tag">E-Sport FC 27</span>
+              <div class="sport-disciplines-box">
+                <h4>Disciplines & Rendez-vous</h4>
+                <div class="sport-tag-list">
+                  <span class="sport-tag">Football</span>
+                  <span class="sport-tag">Basketball</span>
+                  <span class="sport-tag">Volleyball</span>
+                  <span class="sport-tag">Mini-foot ADE</span>
+                  <span class="sport-tag">E-Sport FC 27</span>
+                </div>
+                <p>
+                  Des tournois inter-filières organisés sur le campus jusqu’aux Olympiades nationales des ENSA, la pratique sportive fédère toutes les promotions.
+                </p>
               </div>
-              <p>
-                Des tournois inter-filières organisés sur le campus jusqu’aux Olympiades nationales des ENSA, la pratique sportive fédère toutes les promotions.
+            </div>
+
+            <div>
+              <span class="kicker">Campus & Compétition</span>
+              <h2 class="article-headline">Le sport à l'ENSA de Tétouan : Entre compétitions, e-sport et bien-être</h2>
+              <p class="drop-cap">
+                À l'ENSA de Tétouan, la vie étudiante ne se résume pas uniquement aux cours et aux projets techniques ; le sport y joue un rôle fédérateur essentiel, incarnant la persévérance, le dépassement de soi et l'esprit d'équipe. Cette dynamique s'articule autour de trois axes majeurs qui rythment le calendrier universitaire :
               </p>
-            </div>
-          </div>
 
-          <div>
-            <span class="kicker">Campus & Compétition</span>
-            <h2 class="article-headline">Le sport à l'ENSA de Tétouan : Entre compétitions, e-sport et bien-être</h2>
-            <p class="drop-cap">
-              À l'ENSA de Tétouan, la vie étudiante ne se résume pas uniquement aux cours et aux projets techniques ; le sport y joue un rôle fédérateur essentiel, incarnant la persévérance, le dépassement de soi et l'esprit d'équipe. Cette dynamique s'articule autour de trois axes majeurs qui rythment le calendrier universitaire :
-            </p>
+              <div class="sport-axes">
+                <div class="sport-axe-card">
+                  <h4>1. Compétitions inter-écoles</h4>
+                  <p>
+                    Nos équipes (football, basketball, volleyball) défendent fièrement les couleurs de l'école lors des grands rendez-vous nationaux et régionaux, notamment les Olympiades des ENSA et les championnats de l'Université Abdelmalek Essaâdi, stimulant ainsi une saine émulation sportive et un fort sentiment d’appartenance.
+                  </p>
+                </div>
 
-            <div class="sport-axes">
-              <div class="sport-axe-card">
-                <h4>1. Compétitions inter-écoles</h4>
-                <p>
-                  Nos équipes (football, basketball, volleyball) défendent fièrement les couleurs de l'école lors des grands rendez-vous nationaux et régionaux, notamment les Olympiades des ENSA et les championnats de l'Université Abdelmalek Essaâdi, stimulant ainsi une saine émulation sportive et un fort sentiment d’appartenance.
-                </p>
+                <div class="sport-axe-card">
+                  <h4>2. Tournois internes & E-sport</h4>
+                  <p>
+                    Sur le campus, l'ambiance est rythmée par les tournois de mini-foot organisés par l'Association des Étudiants (ADE) ainsi que par les compétitions de sports électroniques, à l'image du récent <strong>Tournoi FC 27 sur PS5 (1v1)</strong> organisé par ENSATE Sport, qui a rencontré un franc succès auprès des passionnés.
+                  </p>
+                </div>
+
+                <div class="sport-axe-card">
+                  <h4>3. Équilibre & santé mentale</h4>
+                  <p>
+                    Dans un cursus scientifique exigeant, la pratique régulière d'une activité physique ou compétitive demeure un outil indispensable pour évacuer le stress des examens, recharger ses batteries et préserver un bon équilibre de vie tout au long de l’année.
+                  </p>
+                </div>
               </div>
 
-              <div class="sport-axe-card">
-                <h4>2. Tournois internes & E-sport</h4>
-                <p>
-                  Sur le campus, l'ambiance est rythmée par les tournois de mini-foot organisés par l'Association des Étudiants (ADE) ainsi que par les compétitions de sports électroniques, à l'image du récent <strong>Tournoi FC 27 sur PS5 (1v1)</strong> organisé par ENSATE Sport, qui a rencontré un franc succès auprès des passionnés.
-                </p>
+              <div class="sport-quote-banner">
+                « Sur le terrain comme en amphithéâtre, la cohésion et la persévérance restent les meilleurs alliés de l’élève-ingénieur. »
               </div>
-
-              <div class="sport-axe-card">
-                <h4>3. Équilibre & santé mentale</h4>
-                <p>
-                  Dans un cursus scientifique exigeant, la pratique régulière d'une activité physique ou compétitive demeure un outil indispensable pour évacuer le stress des examens, recharger ses batteries et préserver un bon équilibre de vie tout au long de l’année.
-                </p>
-              </div>
-            </div>
-
-            <div class="sport-quote-banner">
-              « Sur le terrain comme en amphithéâtre, la cohésion et la persévérance restent les meilleurs alliés de l’élève-ingénieur. »
             </div>
           </div>
         </div>
-      </div>
 
-      <footer class="page-footer">
-        <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
-        <span class="page-number">Page 5 / 6</span>
-      </footer>
-    </section>
+        <footer class="page-footer">
+          <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
+          <span class="page-number">Page 5 / 6</span>
+        </footer>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
     <!-- PAGE 6 : ESPACE LIBRE (4 ACTIVITÉS POUR BIEN REMPLIR LA PAGE)       -->
     <!-- =================================================================== -->
-    <section class="newspaper-page" id="page-6" aria-labelledby="rubrique-jeux">
-      <div class="page-content">
-        <div class="running-header">
-          <a href="#top" class="running-brand">
-            <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
-            LA COLOMBE
-          </a>
-          <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
-        </div>
+    <div class="page-scale-wrapper">
+      <section class="newspaper-page" id="page-6" aria-labelledby="rubrique-jeux">
+        <div class="page-content">
+          <div class="running-header">
+            <a href="#top" class="running-brand">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M47 22C43.5 22.5 40.5 24.5 38.5 27C36.5 21.5 31 17 24 16C26 20.5 26.5 24.5 25.5 28C21 26.5 16.5 27.5 13 30.5C17.5 31.5 21 33.5 23.5 36.5C20.5 39 17.5 42.5 16 46.5C21.5 45 26.5 42.5 30.5 39C35.5 40.5 41 38.5 44.5 34C46.5 31.5 47.5 28.5 48 25.5L52 23.5L47 22Z" fill="currentColor"/></svg>
+              LA COLOMBE
+            </a>
+            <span>Mercredi 2 Décembre 2026 • ENSA Tétouan</span>
+          </div>
 
-        <div class="rubrique-header">
-          <span class="rubrique-tag" id="rubrique-jeux">Espace Libre</span>
-          <span class="rubrique-line">Détente, Logique, Culture Générale & Remue-Méninges</span>
-        </div>
+          <div class="rubrique-header">
+            <span class="rubrique-tag" id="rubrique-jeux">Espace Libre</span>
+            <span class="rubrique-line">Détente, Logique, Culture Générale & Remue-Méninges</span>
+          </div>
 
-        <div class="espace-libre-box">
-          <!-- RANGÉE 1 : SUDOKU + MOTS CROISÉS -->
-          <div class="games-top-grid">
-            <!-- 1. SUDOKU -->
-            <div class="game-panel">
-              <div>
-                <div class="game-title">
-                  <span>Sudoku Express</span>
-                  <span>6 × 6</span>
+          <div class="espace-libre-box">
+            <!-- RANGÉE 1 : SUDOKU + MOTS CROISÉS -->
+            <div class="games-top-grid">
+              <!-- 1. SUDOKU VALIDE 6x6 (Blocs 2x3) -->
+              <div class="game-panel">
+                <div>
+                  <div class="game-title">
+                    <span>Sudoku Express</span>
+                    <span>6 × 6</span>
+                  </div>
+                  <table class="sudoku-table" aria-label="Grille de Sudoku 6 par 6">
+                    <tbody>
+                      <tr>
+                        <td>1</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L1 C2"></td><td class="thick-right">3</td>
+                        <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L1 C4"></td><td>5</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L1 C6"></td>
+                      </tr>
+                      <tr class="thick-bottom">
+                        <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L2 C1"></td><td>5</td><td class="thick-right"><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L2 C3"></td>
+                        <td>1</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L2 C5"></td><td>3</td>
+                      </tr>
+                      <tr>
+                        <td>2</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L3 C2"></td><td class="thick-right">1</td>
+                        <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L3 C4"></td><td>6</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L3 C6"></td>
+                      </tr>
+                      <tr class="thick-bottom">
+                        <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L4 C1"></td><td>6</td><td class="thick-right"><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L4 C3"></td>
+                        <td>3</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L4 C5"></td><td>5</td>
+                      </tr>
+                      <tr>
+                        <td>3</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L5 C2"></td><td class="thick-right">4</td>
+                        <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L5 C4"></td><td>2</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L5 C6"></td>
+                      </tr>
+                      <tr>
+                        <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L6 C1"></td><td>2</td><td class="thick-right"><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L6 C3"></td>
+                        <td>5</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L6 C5"></td><td>1</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <table class="sudoku-table" aria-label="Grille de Sudoku 6 par 6">
-                  <tbody>
-                    <tr>
-                      <td>1</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L1 C2"></td><td class="thick-right">4</td>
-                      <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L1 C4"></td><td>6</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L1 C6"></td>
-                    </tr>
-                    <tr class="thick-bottom">
-                      <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L2 C1"></td><td>6</td><td class="thick-right"><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L2 C3"></td>
-                      <td>2</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L2 C5"></td><td>1</td>
-                    </tr>
-                    <tr>
-                      <td>2</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L3 C2"></td><td class="thick-right">5</td>
-                      <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L3 C4"></td><td>1</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L3 C6"></td>
-                    </tr>
-                    <tr class="thick-bottom">
-                      <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L4 C1"></td><td>1</td><td class="thick-right"><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L4 C3"></td>
-                      <td>4</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L4 C5"></td><td>3</td>
-                    </tr>
-                    <tr>
-                      <td>4</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L5 C2"></td><td class="thick-right">1</td>
-                      <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L5 C4"></td><td>3</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L5 C6"></td>
-                    </tr>
-                    <tr>
-                      <td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L6 C1"></td><td>3</td><td class="thick-right"><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L6 C3"></td>
-                      <td>6</td><td><input class="sudoku-input" maxlength="1" inputmode="numeric" aria-label="L6 C5"></td><td>2</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <p class="game-note">Complétez chaque ligne, chaque colonne et chaque bloc 2×3 avec les chiffres de 1 à 6.</p>
               </div>
-              <p class="game-note">Complétez chaque ligne, chaque colonne et chaque bloc 2×3 avec les chiffres de 1 à 6.</p>
+
+              <!-- 2. MOTS CROISÉS -->
+              <div class="game-panel">
+                <div>
+                  <div class="game-title">
+                    <span>Mots Croisés</span>
+                    <span>Spécial Campus</span>
+                  </div>
+                  <table class="cw-grid" aria-label="Grille de mots croisés">
+                    <tbody>
+                      <tr>
+                        <td><span class="cw-num">1</span><input class="cw-input" maxlength="1" aria-label="R1C1"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R1C2"></td>
+                        <td><span class="cw-num">2</span><input class="cw-input" maxlength="1" aria-label="R1C3"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R1C4"></td>
+                        <td class="black"></td>
+                        <td><span class="cw-num">3</span><input class="cw-input" maxlength="1" aria-label="R1C6"></td>
+                      </tr>
+                      <tr>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R2C3"></td>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R2C6"></td>
+                      </tr>
+                      <tr>
+                        <td class="black"></td>
+                        <td><span class="cw-num">4</span><input class="cw-input" maxlength="1" aria-label="R3C2"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R3C3"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R3C4"></td>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                      </tr>
+                      <tr>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R4C3"></td>
+                        <td><span class="cw-num">5</span><input class="cw-input" maxlength="1" aria-label="R4C4"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R4C5"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R4C6"></td>
+                      </tr>
+                      <tr>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R5C3"></td>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                      </tr>
+                      <tr>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td><input class="cw-input" maxlength="1" aria-label="R6C3"></td>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                        <td class="black"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="cw-clues">
+                  <p><strong>Horizontal :</strong> <strong>1.</strong> École d'ingénieurs à Tétouan (4). <strong>4.</strong> Bureau associatif étudiant (3). <strong>5.</strong> Projet de fin d'études (3).</p>
+                  <p><strong>Vertical :</strong> <strong>2.</strong> Casse-tête chiffré japonais (6). <strong>3.</strong> Intelligence Artificielle (2).</p>
+                </div>
+              </div>
             </div>
 
-            <!-- 2. MOTS CROISÉS -->
-            <div class="game-panel">
-              <div>
-                <div class="game-title">
-                  <span>Mots Croisés</span>
-                  <span>Spécial Campus</span>
+            <!-- RANGÉE 2 : QUIZ DU NUMÉRO + ÉNIGME -->
+            <div class="games-bottom-grid">
+              <!-- 3. QUIZ -->
+              <div class="game-panel">
+                <div>
+                  <div class="game-title">
+                    <span>Quiz Express du Numéro</span>
+                    <span>Avez-vous bien lu ?</span>
+                  </div>
+                  <ul class="quiz-list">
+                    <li><strong>1.</strong> Quelle plateforme digitale a été lancée lors du Forum des Entreprises à l’ENSA Tétouan ?</li>
+                    <li><strong>2.</strong> Quel type de batterie sans cobalt accompagne aujourd'hui le stockage des énergies renouvelables ?</li>
+                    <li><strong>3.</strong> Dans quel pays célèbre-t-on le festival insolite <em>Naki Sumo</em> ?</li>
+                    <li><strong>4.</strong> Quel tournoi e-sport sur PS5 a récemment été organisé par ENSATE Sport ?</li>
+                  </ul>
                 </div>
-                <table class="cw-grid" aria-label="Grille de mots croisés">
-                  <tbody>
-                    <tr>
-                      <td><span class="cw-num">1</span><input class="cw-input" maxlength="1" aria-label="R1C1"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R1C2"></td>
-                      <td><span class="cw-num">2</span><input class="cw-input" maxlength="1" aria-label="R1C3"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R1C4"></td>
-                      <td class="black"></td>
-                      <td><span class="cw-num">3</span><input class="cw-input" maxlength="1" aria-label="R1C6"></td>
-                    </tr>
-                    <tr>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R2C3"></td>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R2C6"></td>
-                    </tr>
-                    <tr>
-                      <td class="black"></td>
-                      <td><span class="cw-num">4</span><input class="cw-input" maxlength="1" aria-label="R3C2"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R3C3"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R3C4"></td>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                    </tr>
-                    <tr>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R4C3"></td>
-                      <td><span class="cw-num">5</span><input class="cw-input" maxlength="1" aria-label="R4C4"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R4C5"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R4C6"></td>
-                    </tr>
-                    <tr>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R5C3"></td>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                    </tr>
-                    <tr>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td><input class="cw-input" maxlength="1" aria-label="R6C3"></td>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                      <td class="black"></td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="solution-box">
+                  <div>Réponses & Sudoku :</div>
+                  <span class="solution-upside">1. Orient2Work • 2. LFP • 3. Japon • 4. FC 27 • Sudoku L1: 1-2-3-4-5-6</span>
+                </div>
               </div>
-              <div class="cw-clues">
-                <p><strong>Horizontal :</strong> <strong>1.</strong> École d'ingénieurs à Tétouan (4). <strong>4.</strong> Bureau associatif étudiant (3). <strong>5.</strong> Projet de fin d'études (3).</p>
-                <p><strong>Vertical :</strong> <strong>2.</strong> Casse-tête chiffré japonais (6). <strong>3.</strong> Intelligence Artificielle (2).</p>
+
+              <!-- 4. ÉNIGME -->
+              <div class="game-panel">
+                <div>
+                  <div class="game-title">
+                    <span>L'Énigme du Numéro</span>
+                    <span>Logique</span>
+                  </div>
+                  <p class="enigme-text">
+                    « Je n’ai ni bouche ni voix, pourtant je raconte la vie du campus. J’ai des colonnes mais pas de toit, et je porte le nom d’un oiseau de paix. Qui suis-je ? »
+                  </p>
+                </div>
+                <div class="solution-box">
+                  <div>Réponse :</div>
+                  <span class="solution-upside">Le journal La Colombe</span>
+                </div>
               </div>
             </div>
           </div>
-
-          <!-- RANGÉE 2 : QUIZ DU NUMÉRO + ÉNIGME -->
-          <div class="games-bottom-grid">
-            <!-- 3. QUIZ -->
-            <div class="game-panel">
-              <div>
-                <div class="game-title">
-                  <span>Quiz Express du Numéro</span>
-                  <span>Avez-vous bien lu ?</span>
-                </div>
-                <ul class="quiz-list">
-                  <li><strong>1.</strong> Quelle plateforme digitale a été lancée lors du Forum des Entreprises à l’ENSA Tétouan ?</li>
-                  <li><strong>2.</strong> Quel type de batterie sans cobalt accompagne aujourd'hui le stockage des énergies renouvelables ?</li>
-                  <li><strong>3.</strong> Dans quel pays célèbre-t-on le festival insolite <em>Naki Sumo</em> ?</li>
-                  <li><strong>4.</strong> Quel tournoi e-sport sur PS5 a récemment été organisé par ENSATE Sport ?</li>
-                </ul>
-              </div>
-              <div class="solution-box">
-                <div>Réponses :</div>
-                <span class="solution-upside">1. Orient2Work • 2. LFP • 3. Japon • 4. Tournoi FC 27</span>
-              </div>
-            </div>
-
-            <!-- 4. ÉNIGME -->
-            <div class="game-panel">
-              <div>
-                <div class="game-title">
-                  <span>L'Énigme du Numéro</span>
-                  <span>Logique</span>
-                </div>
-                <p class="enigme-text">
-                  « Je n’ai ni bouche ni voix, pourtant je raconte la vie du campus. J’ai des colonnes mais pas de toit, et je porte le nom d’un oiseau de paix. Qui suis-je ? »
-                </p>
-              </div>
-              <div class="solution-box">
-                <div>Réponse :</div>
-                <span class="solution-upside">Le journal La Colombe</span>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
 
-      <footer class="page-footer">
-        <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
-        <span class="page-number">Page 6 / 6</span>
-      </footer>
-    </section>
+        <footer class="page-footer">
+          <span>LA COLOMBE — Journal Universitaire de l'ENSA de Tétouan</span>
+          <span class="page-number">Page 6 / 6</span>
+        </footer>
+      </section>
+    </div>
 
   </div>
+
+  <script>
+    (function () {
+      const A4_WIDTH_PX = 793.7007874; // 210mm at 96dpi
+
+      function updatePageScale() {
+        const container = document.querySelector('.pages-container');
+        if (!container) return;
+
+        if (window.innerWidth <= 840) {
+          const availableWidth = container.clientWidth || (window.innerWidth - 20);
+          const scale = Math.min(1, availableWidth / A4_WIDTH_PX);
+          document.documentElement.style.setProperty('--mobile-scale', scale.toFixed(4));
+        } else {
+          document.documentElement.style.setProperty('--mobile-scale', '1');
+        }
+      }
+
+      updatePageScale();
+      window.addEventListener('resize', updatePageScale);
+      window.addEventListener('orientationchange', updatePageScale);
+    })();
+  </script>
 
 </body>
 </html>
